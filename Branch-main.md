@@ -4,6 +4,8 @@ summary: "The published baseline: the graph element model and the JSON document 
 tags: [giraffe, branch, main, graph, graph-database, document-store, csharp]
 created: 2026-06-24
 status: draft
+dotnet: net5.0
+build-status: libraries-build-tests-fail
 supersedes: "[[Branch-main-deleted]]"
 ---
 
@@ -29,7 +31,9 @@ The two halves meet on other branches. `main` leaves the graph-to-storage bindin
 
 ## State
 
-103 commits. Active from September 2021, with a final touch in March 2023 that added a CodeQL workflow, Dependabot config, and a `testing git` commit — none of it design work. Several module README files sit empty, so the per-module docs were started and dropped. Build state is unverified here, and the graph code was commented out at the last design commit.
+103 commits. Active from September 2021, with a final touch in March 2023 that added a CodeQL workflow, Dependabot config, and a `testing git` commit — none of it design work. Several module README files sit empty, so the per-module docs were started and dropped.
+
+All projects target .NET 5. With the .NET 5 reference packs restored under a current SDK, the libraries compile, but the two test projects — `Graphs.Elements.Tests` and `Graphs.Tests` — fail with 62 errors. The tests trail a refactor of the element model, with `Node<TId>` now needing a type argument the tests don't pass.
 
 ## Relationship to other branches
 

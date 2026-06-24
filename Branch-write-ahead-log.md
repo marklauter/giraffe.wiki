@@ -4,6 +4,8 @@ summary: "A bookmark on an early mainline commit that names an intended durabili
 tags: [giraffe, branch, write-ahead-log, durability, transactions, graph, csharp]
 created: 2026-06-24
 status: draft
+dotnet: net5.0
+build-status: libraries-build-tests-fail
 marks: "[[Branch-main]]"
 ---
 
@@ -19,7 +21,9 @@ No code on the branch implements this. The branch sits zero commits ahead of [[B
 
 ## State
 
-99 commits, all shared with `main`'s history. Stalled in September 2021. The recent history reads `commented out graph code until tomorrow`, `document test build and pass`, and `working out the dependencies between graph business logic and file storage` — general mainline work, with nothing specific to a write-ahead log. Build state matches [[Branch-main]] at the marked commit.
+99 commits, all shared with `main`'s history. Stalled in September 2021. The recent history reads `commented out graph code until tomorrow`, `document test build and pass`, and `working out the dependencies between graph business logic and file storage` — general mainline work, with nothing specific to a write-ahead log.
+
+All projects target .NET 5. The build behaves exactly like [[Branch-main]], which is unsurprising for an ancestor commit of it: the libraries compile, and the same two test projects fail with the same 62 errors.
 
 ## Relationship to other branches
 

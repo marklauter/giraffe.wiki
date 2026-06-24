@@ -4,6 +4,8 @@ summary: "The original mainline, preserved after a history reset, carrying the f
 tags: [giraffe, branch, main-deleted, graph, repository-pattern, optimistic-concurrency, document-store, csharp]
 created: 2026-06-24
 status: draft
+dotnet: net5.0
+build-status: fails
 ---
 
 # The `main-deleted` branch
@@ -28,7 +30,9 @@ The shape here is closer to a document database's external API — repository, c
 
 ## State
 
-100 commits. Its tip, `commented out graph code until tomorrow (#3)` from September 2021, is a pull-request merge — the `(#3)` and the earlier `dev to main (#1)` show this branch took merged work. The history note `most tests won't compile` from the same period marks the build as broken when you set it aside. Build state is unverified, and the last recorded state has the graph code commented out.
+100 commits. Its tip, `commented out graph code until tomorrow (#3)` from September 2021, is a pull-request merge — the `(#3)` and the earlier `dev to main (#1)` show this branch took merged work. The history note `most tests won't compile` from the same period marks the build as broken when you set it aside.
+
+All projects target .NET 5. The build fails with 68 errors, and a library breaks, not only the tests. The parallel collection projects are the cause: `Documents` and `Documents.Collections` define the same types, so `Documents.csproj` fails with duplicate-definition errors (`CS0101`, `CS0111`). The test projects fail on top of that, matching the `most tests won't compile` note. This is the only branch where the consolidation that later branches did — folding the collections back under `src/Documents` — is the difference between a library that compiles and one that doesn't.
 
 ## Relationship to other branches
 

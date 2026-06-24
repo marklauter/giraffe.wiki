@@ -4,6 +4,8 @@ summary: "Where the source/sink middle layer between the graph and the document 
 tags: [giraffe, branch, dev, graph, persistence-boundary, event-sourcing, document-store, csharp]
 created: 2026-06-24
 status: draft
+dotnet: net5.0
+build-status: libraries-build-tests-fail
 extends: "[[Branch-main]]"
 ---
 
@@ -31,7 +33,9 @@ This branch restructures the graph as `src/Graph` and drops the `src/Graph.Eleme
 
 ## State
 
-115 commits. Stalled at the end of September 2021, with `added events folder` as its last commit — the event-source work that [[Branch-events]] later expanded started right here. The branch sits 16 commits ahead of [[Branch-main]] and 4 behind it. Build state is unverified.
+115 commits. Stalled at the end of September 2021, with `added events folder` as its last commit — the event-source work that [[Branch-events]] later expanded started right here. The branch sits 16 commits ahead of [[Branch-main]] and 4 behind it.
+
+All projects target .NET 5. This is the closest to green of any branch. With the .NET 5 reference packs restored under a current SDK, the libraries compile, and only `Graphs.Tests` fails — two errors, a missing `Documents` reference and a missing `Graphs.Data` namespace.
 
 ## Relationship to other branches
 

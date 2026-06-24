@@ -4,6 +4,8 @@ summary: "The furthest-along line: an observer layer over every mutation, the so
 tags: [giraffe, branch, events, graph, event-sourcing, memory-mapped-files, binary-storage, csharp]
 created: 2026-06-24
 status: draft
+dotnet: [net6.0, net5.0]
+build-status: fails
 extends: "[[Branch-dev]]"
 ---
 
@@ -45,7 +47,9 @@ The memory-mapped variant is where the branch stops. `MMFExperiment` maps `nodes
 
 ## State
 
-146 commits — the most of any branch. The projects target .NET 6 (source: `src/Graphs.IO/Graphs.IO.csproj`). The last design commits in March 2023 read `document tests pass`, then `no idea`, `experiments`, and finally `added zip of old code`. The document layer's tests passed at last record. The memory-mapped engine is an unfinished spike. The whole solution's build state is unverified here.
+146 commits — the most of any branch. The last design commits in March 2023 read `document tests pass`, then `no idea`, `experiments`, and finally `added zip of old code`. The document layer's tests passed at last record, and the memory-mapped engine is an unfinished spike.
+
+The .NET conversion is unfinished. The commit `converted projects to .net 6.0` moved 16 projects to .NET 6 but left three on .NET 5 — `Graphs.Traversals`, `Collections.Concurrent`, and `Collections.Concurrent.Tests`. That mismatch fails the build at restore: the .NET 5 `Graphs.Traversals` can't reference the now-.NET 6 `Graphs` project (`NU1201`). Finishing the bump to .NET 6 clears restore and then exposes 18 source errors in `Graphs.Traversals` and `Graph.Tests`, where a half-done refactor left references to types — `Node<>`, `IElementSource<>`, `IIdGenerator<>` — that no longer exist. The build fails either way.
 
 ## Relationship to other branches
 
